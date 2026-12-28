@@ -44,6 +44,7 @@ data class ActiveChannelKey(
 class PulseViewModel(
     private val repository: PulseRepository,
     val currentUserId: String,
+    initialPrivateUsername: String,
     initialDisplayName: String,
     initialPhotoUrl: String?,
 ) : ViewModel() {
@@ -76,7 +77,8 @@ class PulseViewModel(
     val fallbackProfile = UserProfile(
         id = currentUserId,
         userId = currentUserId,
-        displayName = initialDisplayName.ifBlank { "Pulse User" }.take(40),
+        privateUsername = initialPrivateUsername,
+        displayName = initialDisplayName.ifBlank { "Pulse Member" }.take(40),
         photoUrl = initialPhotoUrl,
         status = "Online",
     )
@@ -213,7 +215,7 @@ class PulseViewModel(
 
     init {
         viewModelScope.launch {
-            repository.ensureUserProfile(initialDisplayName, initialPhotoUrl)
+            repository.ensureUserProfile(initialPrivateUsername, initialDisplayName, initialPhotoUrl)
         }
     }
 

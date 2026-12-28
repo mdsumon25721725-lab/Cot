@@ -209,6 +209,7 @@ class PulseRepository(
     // --- Profile Mutations ---
 
     suspend fun ensureUserProfile(
+        privateUsername: String,
         displayNameFallback: String,
         photoUrl: String?,
     ): Result<Unit> {
@@ -220,9 +221,11 @@ class PulseRepository(
             val docRef = db.collection("users").document(uid)
             val existing = docRef.get().await()
             if (!existing.exists()) {
-                val cleanName = displayNameFallback.trim().ifBlank { "Pulse User" }.take(40)
+                val cleanName = displayNameFallback.trim().ifBlank { "Pulse Member" }.take(40)
+                val cleanUsername = privateUsername.trim().lowercase().take(24)
                 val payload = mapOf(
                     "userId" to uid,
+                    "privateUsername" to cleanUsername.takeIf { it.length >= 3 },
                     "displayName" to cleanName,
                     "photoUrl" to photoUrl?.take(500),
                     "status" to "Online",

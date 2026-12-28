@@ -58,6 +58,7 @@ val STARTER_TEMPLATES = listOf(
 data class UserProfile(
     @DocumentId val id: String = "",
     val userId: String = "",
+    val privateUsername: String = "",
     val displayName: String = "",
     val photoUrl: String? = null,
     val status: String = "Online",

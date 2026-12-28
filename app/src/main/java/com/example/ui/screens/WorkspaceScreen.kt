@@ -73,7 +73,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.auth.signOutUser
@@ -98,8 +97,6 @@ fun WorkspaceScreen(
     viewModel: PulseViewModel,
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     val profile by viewModel.profileState.collectAsStateWithLifecycle()
@@ -376,7 +373,7 @@ fun WorkspaceScreen(
             },
             onSignOut = {
                 showProfileSheet = false
-                signOutUser(credentialManager, scope)
+                signOutUser()
             },
             onDismiss = { showProfileSheet = false },
         )

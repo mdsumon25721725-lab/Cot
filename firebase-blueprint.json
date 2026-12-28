@@ -6,7 +6,8 @@
       "type": "object",
       "properties": {
         "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
-        "displayName": { "type": "string", "description": "Display handle shown in communities (1-40 chars)." },
+        "privateUsername": { "type": "string", "description": "Private unique login username (3-24 chars, owner-only)." },
+        "displayName": { "type": "string", "description": "Public display name shown in communities (1-40 chars)." },
         "photoUrl": { "type": "string", "description": "Optional avatar URL (max 500 chars)." },
         "status": { "type": "string", "enum": ["Online", "Away", "Focus", "Gaming"], "description": "Presence label." },
         "bio": { "type": "string", "description": "Optional short bio (max 160 chars)." },

@@ -75,6 +75,7 @@ test("User profile isolation and partial updates", async () => {
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).set({
       userId: ALICE_UID,
+      privateUsername: "alice_secret",
       displayName: "Alice",
       status: "Online",
       bio: "Hello Pulse!",
@@ -83,14 +84,22 @@ test("User profile isolation and partial updates", async () => {
     })
   );
 
-  // Bob cannot read or edit Alice's private profile
+  // Bob cannot read or edit Alice's private profile (nor see privateUsername)
   await assertFails(bobDb.collection("users").doc(ALICE_UID).get());
   await assertFails(bobDb.collection("users").doc(ALICE_UID).update({ displayName: "Hacked", updatedAt: past(1000) }));
 
-  // Alice can update her own status while preserving createdAt
+  // Alice can update her own status while preserving createdAt and privateUsername
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).update({
       status: "Gaming",
+      updatedAt: past(1000),
+    })
+  );
+
+  // Reject mutating privateUsername after creation
+  await assertFails(
+    aliceDb.collection("users").doc(ALICE_UID).update({
+      privateUsername: "new_secret",
       updatedAt: past(1000),
     })
   );

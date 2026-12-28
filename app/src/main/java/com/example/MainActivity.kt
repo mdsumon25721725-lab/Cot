@@ -14,6 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.auth.authStateFlow
+import com.example.auth.extractPrivateUsername
 import com.example.data.PulseRepository
 import com.example.ui.PulseViewModel
 import com.example.ui.screens.AuthScreen
@@ -48,6 +49,7 @@ private fun PulseAppRoot() {
         AuthScreen(onAuthSuccess = {})
     } else {
         key(user.uid) {
+            val privateUsername = extractPrivateUsername(user.email)
             val viewModel: PulseViewModel = viewModel(
                 key = user.uid,
                 factory = viewModelFactory {
@@ -60,7 +62,8 @@ private fun PulseAppRoot() {
                         PulseViewModel(
                             repository = PulseRepository(db),
                             currentUserId = user.uid,
-                            initialDisplayName = user.displayName ?: "Pulse User",
+                            initialPrivateUsername = privateUsername,
+                            initialDisplayName = user.displayName?.takeIf { it.isNotBlank() } ?: "Pulse Member",
                             initialPhotoUrl = user.photoUrl?.toString(),
                         )
                     }

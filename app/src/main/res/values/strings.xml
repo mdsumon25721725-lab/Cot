@@ -2,13 +2,23 @@
     <string name="app_name">Pulse</string>
 
     <!-- Auth -->
-    <string name="auth_title">Talk, hang out, and build communities live.</string>
-    <string name="auth_subtitle">Create servers, join public groups worldwide, and message in real time across every channel.</string>
-    <string name="auth_sign_in_google">Sign in with Google</string>
-    <string name="auth_signing_in">Connecting…</string>
-    <string name="auth_feature_realtime">Instant real-time channels</string>
-    <string name="auth_feature_servers">Public &amp; invite-only servers</string>
-    <string name="auth_feature_reactions">Live emoji reactions &amp; edits</string>
+    <string name="auth_title">Talk live with everyone.</string>
+    <string name="auth_subtitle">No Gmail needed — just pick a unique private username and password.</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_sign_up">Create Account</string>
+    <string name="auth_username_label">Private Username</string>
+    <string name="auth_username_hint">e.g. sumon_99</string>
+    <string name="auth_username_helper">Unique login ID — nobody else can see it</string>
+    <string name="auth_display_name_label">Display Name (optional)</string>
+    <string name="auth_display_name_hint">Name everyone sees in chat</string>
+    <string name="auth_display_name_helper">Public — others can use the same name</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_password_hint">At least 6 characters</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_connecting">Connecting…</string>
+    <string name="auth_privacy_note">Your private username is converted to an internal account ID automatically. No Gmail is required.</string>
+    <string name="label_private_username">PRIVATE USERNAME (ONLY YOU SEE THIS)</string>
 
     <!-- Navigation / Actions -->
     <string name="action_create_server">Create Server</string>
