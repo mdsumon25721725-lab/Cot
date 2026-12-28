@@ -1,0 +1,6 @@
+{
+  "name": "Pulse",
+  "description": "Real-time community servers, channels, and group messaging app powered by live cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

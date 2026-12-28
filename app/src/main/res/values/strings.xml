@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Pulse</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Talk, hang out, and build communities live.</string>
+    <string name="auth_subtitle">Create servers, join public groups worldwide, and message in real time across every channel.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Connecting…</string>
+    <string name="auth_feature_realtime">Instant real-time channels</string>
+    <string name="auth_feature_servers">Public &amp; invite-only servers</string>
+    <string name="auth_feature_reactions">Live emoji reactions &amp; edits</string>
+
+    <!-- Navigation / Actions -->
+    <string name="action_create_server">Create Server</string>
+    <string name="action_discover">Discover</string>
+    <string name="action_join">Join</string>
+    <string name="action_joined">Joined</string>
+    <string name="action_leave_server">Leave Server</string>
+    <string name="action_delete_server">Delete Server</string>
+    <string name="action_new_channel">New Channel</string>
+    <string name="action_members">Members</string>
+    <string name="action_profile">Profile</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_copy_code">Copy Code</string>
+    <string name="action_share_invite">Share Invite</string>
+    <string name="action_back">Back</string>
+    <string name="action_send">Send</string>
+    <string name="action_join_with_code">Join with Code</string>
+    <string name="action_retry">Retry</string>
+
+    <!-- Labels & Placeholders -->
+    <string name="label_text_channels">TEXT CHANNELS</string>
+    <string name="label_live">LIVE</string>
+    <string name="label_owner">OWNER</string>
+    <string name="label_public">Public</string>
+    <string name="label_invite_only">Invite-Only</string>
+    <string name="label_invite_code">Invite Code</string>
+    <string name="label_server_name">Server Name</string>
+    <string name="label_description">Description</string>
+    <string name="label_category">Category</string>
+    <string name="label_accent_color">Accent Color</string>
+    <string name="label_channel_name">Channel Name</string>
+    <string name="label_channel_topic">Topic (optional)</string>
+    <string name="label_display_name">Display Name</string>
+    <string name="label_bio">Bio (optional)</string>
+    <string name="label_status">Status</string>
+    <string name="label_search_servers">Search public communities…</string>
+    <string name="label_invite_code_hint">Enter invite code (e.g. PULSE-7K2M)</string>
+    <string name="hint_message_channel">Message #%1$s</string>
+    <string name="label_edited">(edited)</string>
+    <string name="label_member_count_singular">1 member</string>
+    <string name="label_member_count_plural">%1$d members</string>
+    <string name="label_discover_title">Discover Communities</string>
+    <string name="label_discover_subtitle">Jump into live public groups or enter an invite code.</string>
+    <string name="label_quick_launch">Quick-Launch a Starter Hub</string>
+    <string name="label_empty_servers_title">No servers yet</string>
+    <string name="label_empty_servers_body">Create your own community server, join a public hub in Discover, or enter an invite code.</string>
+    <string name="label_empty_messages_title">Welcome to #%1$s</string>
+    <string name="label_empty_messages_body">This is the start of the real-time #%1$s channel. Say hello to kick things off.</string>
+    <string name="label_empty_discover">No public servers match yet. Create the first one!</string>
+    <string name="label_private_notice">Invite-only group: new members can view messages sent after joining.</string>
+    <string name="msg_invite_copied">Invite code %1$s copied!</string>
+    <string name="msg_profile_saved">Profile updated</string>
+    <string name="msg_server_created">Server created &amp; ready!</string>
+    <string name="msg_server_joined">Joined %1$s!</string>
+    <string name="msg_server_left">Left server</string>
+    <string name="msg_server_deleted">Server deleted</string>
+    <string name="msg_channel_created">Created #%1$s</string>
+    <string name="msg_channel_deleted">Channel deleted</string>
+    <string name="msg_confirm_delete_server">This will permanently remove the server for you. Continue?</string>
+</resources>

@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's private profile settings (no PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display handle shown in communities (1-40 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL (max 500 chars)." },
+        "status": { "type": "string", "enum": ["Online", "Away", "Focus", "Gaming"], "description": "Presence label." },
+        "bio": { "type": "string", "description": "Optional short bio (max 160 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "status", "createdAt", "updatedAt"]
+    },
+    "JoinedServer": {
+      "title": "JoinedServer",
+      "description": "Per-user bookmark of a joined Discord-style community server.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Target server document ID." },
+        "serverName": { "type": "string", "description": "Cached display name." },
+        "iconInitials": { "type": "string", "description": "1-2 character monogram." },
+        "accentColorHex": { "type": "string", "description": "Hex color #RRGGBB." },
+        "inviteCode": { "type": "string", "description": "Invite code for sharing." },
+        "publicServer": { "type": "boolean", "description": "True if publicly discoverable." },
+        "role": { "type": "string", "enum": ["OWNER", "MEMBER"], "description": "User's role in the server." },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["serverId", "serverName", "iconInitials", "accentColorHex", "inviteCode", "publicServer", "role", "joinedAt", "updatedAt"]
+    },
+    "CommunityServer": {
+      "title": "CommunityServer",
+      "description": "A Discord-style community server containing text channels and real-time members.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Server name (2-50 chars)." },
+        "description": { "type": "string", "description": "Short server tagline (max 200 chars)." },
+        "category": { "type": "string", "enum": ["Gaming", "Tech", "Study", "Hangout", "Music", "Creative"], "description": "Discovery category." },
+        "accentColorHex": { "type": "string", "description": "Hex color #RRGGBB." },
+        "iconInitials": { "type": "string", "description": "1-2 character monogram." },
+        "inviteCode": { "type": "string", "description": "Uppercase shareable invite code." },
+        "ownerId": { "type": "string", "description": "UID of creator." },
+        "publicServer": { "type": "boolean", "description": "True if open for global discovery." },
+        "memberUids": { "type": "array", "description": "Bounded list (max 50) for private group access." },
+        "memberCount": { "type": "integer", "description": "Active member count (>= 1)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "description", "category", "accentColorHex", "iconInitials", "inviteCode", "ownerId", "publicServer", "memberUids", "memberCount", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Direct-lookup mapping from shareable invite code to server ID (no list queries).",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Server document ID." },
+        "ownerId": { "type": "string", "description": "Creator UID." },
+        "serverName": { "type": "string", "description": "Server name snapshot." },
+        "publicServer": { "type": "boolean", "description": "Whether server is public." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["serverId", "ownerId", "serverName", "publicServer", "createdAt"]
+    },
+    "ServerMember": {
+      "title": "ServerMember",
+      "description": "Public display record for a member inside a server.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Member UID." },
+        "serverId": { "type": "string", "description": "Parent server ID." },
+        "displayName": { "type": "string", "description": "Public handle (1-40 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL (max 500 chars)." },
+        "status": { "type": "string", "enum": ["Online", "Away", "Focus", "Gaming"], "description": "Presence status." },
+        "role": { "type": "string", "enum": ["OWNER", "MEMBER"], "description": "Role badge." },
+        "publicRoom": { "type": "boolean", "description": "Denormalized public flag matching server." },
+        "memberUids": { "type": "array", "description": "Bounded UID list (max 50) for private groups." },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "serverId", "displayName", "status", "role", "publicRoom", "memberUids", "joinedAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Text channel inside a community server.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Parent server ID." },
+        "name": { "type": "string", "description": "Lowercase slug channel name (2-32 chars)." },
+        "topic": { "type": "string", "description": "Short topic description (max 120 chars)." },
+        "createdBy": { "type": "string", "description": "Creator UID." },
+        "publicRoom": { "type": "boolean", "description": "Denormalized public flag matching server." },
+        "memberUids": { "type": "array", "description": "Bounded UID list (max 50) for private groups." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["serverId", "name", "topic", "createdBy", "publicRoom", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message sent in a channel.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Parent server ID." },
+        "channelId": { "type": "string", "description": "Parent channel ID." },
+        "authorId": { "type": "string", "description": "Sender UID." },
+        "authorName": { "type": "string", "description": "Sender display name." },
+        "authorPhotoUrl": { "type": "string", "description": "Optional sender avatar URL." },
+        "text": { "type": "string", "description": "Message body (1-2000 chars)." },
+        "publicRoom": { "type": "boolean", "description": "Denormalized public flag matching server." },
+        "memberUids": { "type": "array", "description": "Bounded UID list (max 50) for private groups." },
+        "edited": { "type": "boolean", "description": "True if edited by author." },
+        "reactions": { "type": "object", "description": "Map of UID to single emoji reaction." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["serverId", "channelId", "authorId", "authorName", "text", "publicRoom", "memberUids", "edited", "reactions", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's own profile settings."
+    },
+    "/users/{userId}/joinedServers/{serverId}": {
+      "schema": { "$ref": "#/entities/JoinedServer" },
+      "description": "Servers the authenticated user has joined."
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/CommunityServer" },
+      "description": "Community servers for global discovery and private groups."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Direct-lookup invite code records."
+    },
+    "/servers/{serverId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/ServerMember" },
+      "description": "Server member roster."
+    },
+    "/servers/{serverId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Text channels within a server."
+    },
+    "/servers/{serverId}/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages inside a channel."
+    }
+  }
+}
