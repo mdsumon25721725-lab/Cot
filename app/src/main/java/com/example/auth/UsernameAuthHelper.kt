@@ -127,11 +127,18 @@ private fun mapAuthErrorMessage(e: Exception, isSignUp: Boolean): String {
         return when (e.errorCode) {
             "ERROR_EMAIL_ALREADY_IN_USE" -> "This username is already taken. Please pick a different username."
             "ERROR_WEAK_PASSWORD" -> "Password must be at least 6 characters."
-            "ERROR_OPERATION_NOT_ALLOWED" -> "Username/password sign-in is disabled in Firebase Console. Enable Email/Password under Authentication → Sign-in method."
+            "ERROR_OPERATION_NOT_ALLOWED" -> "Enable Email/Password in Firebase Console (project: gen-lang-client-0675218252 → Authentication → Sign-in method → Email/Password → Enable)."
             "ERROR_NETWORK_REQUEST_FAILED" -> "Network error. Check your internet connection."
             "ERROR_TOO_MANY_REQUESTS" -> "Too many attempts. Please wait a moment and try again."
-            else -> e.localizedMessage ?: "Authentication failed. Please try again."
+            else -> if (e.message?.contains("operation is not allowed", ignoreCase = true) == true) {
+                "Enable Email/Password in Firebase Console (project: gen-lang-client-0675218252 → Authentication → Sign-in method → Email/Password → Enable)."
+            } else {
+                e.localizedMessage ?: "Authentication failed. Please try again."
+            }
         }
+    }
+    if (e.message?.contains("operation is not allowed", ignoreCase = true) == true) {
+        return "Enable Email/Password in Firebase Console (project: gen-lang-client-0675218252 → Authentication → Sign-in method → Email/Password → Enable)."
     }
     return e.localizedMessage ?: "Authentication failed. Please try again."
 }

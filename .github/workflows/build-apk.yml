@@ -37,12 +37,13 @@ jobs:
             echo "Using sdkmanager: $SDKMANAGER"
             yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
           else
-            echo "Preinstalled licenses configured (no sdkmanager update needed)."
+            echo "Preinstalled licenses configured."
           fi
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
+          gradle-version: '9.3.1'
           cache-read-only: false
 
       - name: Prepare debug keystore
@@ -51,7 +52,7 @@ jobs:
             echo "Decoding debug.keystore from debug.keystore.base64..."
             tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore
           elif [ ! -f debug.keystore ]; then
-            echo "Generating fallback debug.keystore..."
+            echo "Generating debug.keystore for APK signing..."
             keytool -genkeypair -v \
               -keystore debug.keystore \
               -storepass android \
@@ -65,8 +66,13 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            chmod +x gradlew
+            ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          else
+            echo "Wrapper missing in repo; running Gradle 9.3.1 directly..."
+            gradle :app:assembleDebug --no-daemon --stacktrace
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

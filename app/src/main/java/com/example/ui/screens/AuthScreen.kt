@@ -77,6 +77,7 @@ import com.example.R
 import com.example.auth.normalizeUsername
 import com.example.auth.registerWithUsername
 import com.example.auth.signInWithUsername
+import com.example.auth.toVirtualEmail
 import com.example.ui.theme.PulseMint
 import kotlinx.coroutines.launch
 
@@ -318,9 +319,18 @@ fun AuthScreen(
                         label = { Text(stringResource(R.string.auth_username_label)) },
                         placeholder = { Text(stringResource(R.string.auth_username_hint)) },
                         supportingText = {
+                            val preview = if (username.length >= 3) {
+                                "Virtual ID: ${toVirtualEmail(username)} (private)"
+                            } else {
+                                stringResource(R.string.auth_username_helper)
+                            }
                             Text(
-                                text = stringResource(R.string.auth_username_helper),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = preview,
+                                color = if (username.length >= 3) {
+                                    MaterialTheme.colorScheme.secondary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
                             )
                         },
                         leadingIcon = {

@@ -606,6 +606,11 @@ fun ProfileSheet(
                                 color = MaterialTheme.colorScheme.secondary,
                                 fontWeight = FontWeight.Bold,
                             )
+                            Text(
+                                text = "Virtual ID: ${profile.privateUsername}@pulse.app",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         Icon(
                             imageVector = Icons.Rounded.Lock,
