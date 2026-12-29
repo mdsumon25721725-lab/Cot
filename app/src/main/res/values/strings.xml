@@ -83,4 +83,11 @@
     <string name="msg_channel_created">Created #%1$s</string>
     <string name="msg_channel_deleted">Channel deleted</string>
     <string name="msg_confirm_delete_server">This will permanently remove the server for you. Continue?</string>
+
+    <!-- Startup diagnostics -->
+    <string name="startup_config_missing_title">Firebase Config Missing</string>
+    <string name="startup_config_missing_body">This APK was built without app/google-services.json. Add app/google-services.json to your GitHub repository (or GitHub Secret GOOGLE_SERVICES_JSON) and rebuild the APK.</string>
+    <string name="startup_error_title">Could Not Start Pulse</string>
+    <string name="action_copy_error">Copy Details</string>
+    <string name="msg_error_copied">Error details copied</string>
 </resources>

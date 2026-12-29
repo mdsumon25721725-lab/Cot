@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,14 +49,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.CommunityServer
 import com.example.data.PulseConstants
@@ -82,9 +81,6 @@ fun DiscoverScreen(
     modifier: Modifier = Modifier,
 ) {
     var inviteCodeInput by remember { mutableStateOf("") }
-    val bannerPreview = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_discover_banner_1798469082437)
-    } else null
 
     val categories = remember { listOf("All") + PulseConstants.CATEGORIES }
 
@@ -108,11 +104,9 @@ fun DiscoverScreen(
                         .fillMaxWidth()
                         .aspectRatio(16f / 8.5f),
                 ) {
-                    AsyncImage(
-                        model = R.drawable.img_discover_banner_1798469082437,
+                    Image(
+                        painter = painterResource(R.drawable.img_discover_banner_1798469082437),
                         contentDescription = "Community discovery artwork",
-                        placeholder = bannerPreview,
-                        error = bannerPreview,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )

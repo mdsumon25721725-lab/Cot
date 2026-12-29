@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +61,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -72,7 +72,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.example.R
 import com.example.auth.normalizeUsername
 import com.example.auth.registerWithUsername
@@ -105,14 +104,6 @@ fun AuthScreen(
         ),
         label = "dotAlpha",
     )
-
-    val heroPreview = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_auth_hero_1798469084921)
-    } else null
-
-    val iconPreview = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.pulse_icon_fg)
-    } else null
 
     fun submit() {
         if (isLoading) return
@@ -159,11 +150,9 @@ fun AuthScreen(
                 .aspectRatio(16f / 9f)
                 .align(Alignment.TopCenter),
         ) {
-            AsyncImage(
-                model = R.drawable.img_auth_hero_1798469084921,
+            Image(
+                painter = painterResource(R.drawable.img_auth_hero_1798469084921),
                 contentDescription = "Pulse community network artwork",
-                placeholder = heroPreview,
-                error = heroPreview,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
@@ -202,11 +191,9 @@ fun AuthScreen(
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                 modifier = Modifier.size(72.dp),
             ) {
-                AsyncImage(
-                    model = R.drawable.pulse_icon_fg,
+                Image(
+                    painter = painterResource(R.drawable.pulse_icon_fg),
                     contentDescription = stringResource(R.string.app_name),
-                    placeholder = iconPreview,
-                    error = iconPreview,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )

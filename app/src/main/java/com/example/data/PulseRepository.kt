@@ -26,7 +26,7 @@ class PulseRepository(
 
     private fun requireUserId(): String =
         auth.currentUser?.uid
-            ?: throw IllegalStateException("User must be signed in with Google before accessing Pulse.")
+            ?: throw IllegalStateException("User must be signed in before accessing Pulse.")
 
     private fun sanitizeId(raw: String): String =
         raw.replace(Regex("[^a-zA-Z0-9_\\-]"), "").take(128)
